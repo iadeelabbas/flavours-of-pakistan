@@ -143,7 +143,7 @@ if (soundToggle && folkAudio) {
 
       lowpassFilter = audioCtx.createBiquadFilter();
       lowpassFilter.type            = "lowpass";
-      lowpassFilter.frequency.value = 18000;
+      lowpassFilter.frequency.value = 600;
       lowpassFilter.Q.value         = 0.7;
 
       source.connect(lowpassFilter);
@@ -241,7 +241,7 @@ if (soundToggle && folkAudio) {
       resume.then(() => folkAudio.play())
         .then(() => {
           started = true;
-          folkAudio.volume = 0.55;
+          folkAudio.volume = 0.42;
           setPlaying(true);
         })
         .catch((err) => console.error("Playback blocked:", err));
