@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#061712" />
     <meta
       name="description"
-      content="How we used Cloudinary to power the food photography and traditional folk music behind Flavours of Pakistan."
+      content="FLAVOURS OF PAKISTAN: How I turned 29 regional dishes and folk music into a zero-build web atlas powered by Cloudinary."
     />
-    <title>How We Used Cloudinary · Flavours of Pakistan</title>
+    <title>Flavours of Pakistan — Behind the Build</title>
 
     <link
       rel="icon"
@@ -21,58 +21,66 @@
 
     <style>
       .post {
-        width: min(680px, 88vw);
+        width: min(720px, 88vw);
         margin: 0 auto;
-        padding: 128px 0 96px;
+        padding: 126px 0 96px;
         position: relative;
         z-index: 2;
       }
-      .post-kicker {
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .tags span {
         color: var(--green);
         font: 600 10px/1 "Space Grotesk", var(--sans);
-        letter-spacing: 0.2em;
+        letter-spacing: 0.16em;
         text-transform: uppercase;
       }
       .post h1 {
-        margin: 14px 0 18px;
-        font: 500 clamp(2rem, 5vw, 3.1rem)/1.12 var(--serif);
+        margin: 0 0 18px;
+        font: 500 clamp(2rem, 5vw, 3.15rem)/1.12 var(--serif);
         color: var(--paper);
       }
       .post h1 em {
         font-style: italic;
         color: var(--green);
       }
-      .post-intro {
-        margin: 0 0 32px;
+      .lead {
+        margin: 0 0 24px;
         color: #d6dfd2cc;
         font-size: 1.06rem;
         line-height: 1.75;
-        padding-bottom: 28px;
-        border-bottom: 1px solid var(--line);
       }
-      .step {
-        margin: 34px 0;
+      .post p {
+        margin: 0 0 18px;
+        color: #e4ebe0d9;
+        font-size: 0.99rem;
+        line-height: 1.8;
       }
-      .step-tag {
-        display: inline-block;
-        margin-bottom: 8px;
-        color: #d4bd7b;
-        font: 600 10px/1 "Space Grotesk", var(--sans);
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-      .step h2 {
-        margin: 0 0 10px;
-        font: 500 clamp(1.3rem, 2.5vw, 1.6rem)/1.25 var(--serif);
+      .post h2 {
+        margin: 42px 0 14px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        font: 500 clamp(1.35rem, 2.6vw, 1.72rem)/1.22 var(--serif);
         color: var(--paper);
       }
-      .step p {
-        margin: 0 0 14px;
+      .post ul {
+        margin: 0 0 20px;
+        padding-left: 20px;
+        display: grid;
+        gap: 10px;
         color: #e4ebe0d9;
-        font-size: 0.98rem;
-        line-height: 1.78;
+        font-size: 0.97rem;
+        line-height: 1.72;
       }
-      .step code {
+      .post li strong {
+        color: var(--green);
+        font-weight: 600;
+      }
+      .post code {
         padding: 2px 6px;
         background: #0a2119cc;
         border: 1px solid #ffffff1a;
@@ -82,33 +90,32 @@
         color: var(--green);
       }
       .snippet {
-        margin: 14px 0 16px;
-        padding: 13px 16px;
+        margin: 16px 0 22px;
+        padding: 14px 16px;
         overflow-x: auto;
-        background: #04100ce0;
+        background: #04100ce6;
+        border: 1px solid #ffffff1a;
         border-left: 2px solid var(--green);
-        border-radius: 3px;
+        border-radius: 4px;
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.82rem;
-        line-height: 1.6;
+        font-size: 0.83rem;
+        line-height: 1.62;
         color: #d8ead0;
       }
-      .post-end {
-        margin-top: 44px;
-        padding-top: 28px;
-        border-top: 1px solid var(--line);
+      .snippet code {
+        padding: 0;
+        background: none;
+        border: 0;
+        color: inherit;
+        font-size: inherit;
+      }
+      .links-row {
         display: flex;
         flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
+        gap: 12px;
+        margin: 18px 0 24px;
       }
-      .post-end p {
-        margin: 0;
-        color: #d6dfd2cc;
-        font-size: 0.96rem;
-      }
-      .back-btn {
+      .post-btn {
         display: inline-flex;
         align-items: center;
         gap: 8px;
@@ -121,10 +128,14 @@
         text-transform: uppercase;
         transition: background 0.2s, color 0.2s;
       }
-      .back-btn:hover,
-      .back-btn:focus-visible {
+      .post-btn:hover,
+      .post-btn:focus-visible {
         background: var(--green);
         color: var(--night);
+      }
+      .signoff {
+        color: var(--muted);
+        font-size: 0.92rem;
       }
       @media (max-width: 640px) {
         .post { padding: 98px 0 68px; }
@@ -150,68 +161,130 @@
 
     <main class="post" id="top">
       <article>
-        <span class="post-kicker">BEHIND THE BUILD · 2 MIN READ</span>
-        <h1>How We Used <em>Cloudinary</em> to Power Flavours of Pakistan</h1>
-        <p class="post-intro">
-          When you build a visual website packed with regional food photography and traditional folk music, two
-          things can slow it down fast: heavy image files and clunky video embeds. Here is the simple 4-step
-          workflow we used with Cloudinary to keep <strong>Flavours of Pakistan</strong> fast, lightweight, and
-          smooth on every device.
+        <div class="tags">
+          <span>#cloudinary</span>
+          <span>#webdev</span>
+          <span>#javascript</span>
+          <span>#css</span>
+        </div>
+
+        <h1>Flavours of Pakistan: I turned 29 regional dishes and folk music into a <em>zero-build</em> web atlas</h1>
+
+        <p class="lead">
+          Explore 29 dishes from across Pakistan under an emerald Ajrak sky, flip every photograph to read its regional
+          story, and listen to traditional Pakistani folk music driving a live 48-bar beat visualizer—all in plain
+          HTML, CSS, and JavaScript.
         </p>
 
-        <section class="step">
-          <span class="step-tag">Step 01</span>
-          <h2>Store Food Photos &amp; Folk Audio in the Cloud</h2>
-          <p>
-            Instead of cramming dozens of large photos and music files inside our website's code folder, we uploaded
-            them to Cloudinary and organized them into two clean folders: <code>food/</code> for regional dish
-            photography and <code>folk/</code> for our Pakistani folk soundtrack. That keeps our website tiny and
-            easy to update.
-          </p>
-        </section>
+        <p>
+          In Pakistan, food is never just food—it is geography, memory, and hospitality on a plate. From a winter
+          morning of <em>saag and makki di roti</em> in Punjab to <em>sajji</em> in Balochistan, <em>chapli kebab</em>
+          in Khyber Pakhtunkhwa, and <em>noon chai</em> in Kashmir, every province has its own unmistakable flavour. I
+          wanted to put that feeling in a single browser tab: not a recipe blog, not a plain photo grid, but an
+          atmospheric regional atlas you can wander through.
+        </p>
 
-        <section class="step">
-          <span class="step-tag">Step 02</span>
-          <h2>Optimize Every Dish Photo Automatically via URL</h2>
-          <p>
-            One of Cloudinary's best features is that you don't need Photoshop or a backend server to resize or
-            compress images. By adding a few short instructions right into the image link, Cloudinary automatically
-            delivers the fastest format and best quality for each visitor's browser:
-          </p>
-          <pre class="snippet"><code>https://res.cloudinary.com/&lt;cloud-name&gt;/image/upload/c_fill,g_auto,w_800/f_auto/q_auto/food/dish.jpg</code></pre>
-          <p>
-            In plain terms: <code>f_auto</code> picks the lightest modern image format, <code>q_auto</code> shrinks
-            the file size without making the food look blurry, and <code>c_fill,g_auto</code> frames the dish neatly
-            inside each card.
-          </p>
-        </section>
+        <p>
+          So I built <strong>Flavours of Pakistan</strong>, a zero-build static web experience with an animated emerald
+          night sky, 29 regional dishes, a live audio-reactive hero visualizer, and a media pipeline powered by
+          Cloudinary. This is the story of how it came together.
+        </p>
 
-        <section class="step">
-          <span class="step-tag">Step 03</span>
-          <h2>Stream Folk Music Smoothly &amp; React to the Beat</h2>
-          <p>
-            Rather than embedding a heavy YouTube video player, we stream our folk MP3 directly from Cloudinary's
-            media CDN into a standard HTML audio player. Because Cloudinary serves audio with browser-friendly
-            permissions, our JavaScript can safely read the sound waves in real time—letting us soften the audio for
-            warm background ambience and animate the glowing beat bars on the hero screen.
-          </p>
-        </section>
+        <h2>What it is</h2>
+        <ul>
+          <li><strong>An interactive regional food atlas</strong> featuring 29 Pakistani dishes grouped across Punjab, Sindh, Balochistan, Khyber Pakhtunkhwa, Kashmir, Gilgit-Baltistan, and Across Pakistan.</li>
+          <li><strong>A Pakistani-inspired animated backdrop</strong> with a drifting emerald starfield, subtle Ajrak-inspired geometry, a shooting star, occasional soft canvas fireworks, and full <code>prefers-reduced-motion</code> support.</li>
+          <li><strong>Borderless flip-card photography</strong> where every dish flips on hover, focus, or tap to reveal its region, short story, and photo credit.</li>
+          <li><strong>A traditional folk soundtrack with a live beat visualizer</strong>—streamed from Cloudinary and routed through the browser's Web Audio API.</li>
+          <li><strong>A custom cat viewfinder cursor</strong> that appears as you browse the gallery.</li>
+        </ul>
+        <p><strong>Stack:</strong> Plain HTML, CSS, Vanilla JavaScript, Web Audio API, Cloudinary for media delivery, deployed on Vercel.</p>
 
-        <section class="step">
-          <span class="step-tag">Step 04</span>
-          <h2>Keep It Secure &amp; Deploy in Seconds</h2>
-          <p>
-            Because this site runs directly in the browser with plain HTML, CSS, and JavaScript, we never put private
-            Cloudinary API keys or secrets in the code. All media is delivered through public CDN links (and any
-            direct uploads use a locked-down unsigned preset). Every time we push an update to GitHub, Vercel
-            publishes the live site automatically in seconds.
-          </p>
-        </section>
+        <h2>Zero build step, maximum atmosphere</h2>
+        <p>
+          There is no framework, no bundler, and no backend server in this project. Everything runs straight from
+          <code>index.html</code>, <code>styles.css</code>, and <code>app.js</code>.
+        </p>
+        <p>
+          To give the page a warm, nocturnal Pakistani feel without shipping heavy background videos, the entire sky is
+          layered with pure CSS gradients and a lightweight <code>&lt;canvas&gt;</code> fireworks loop. The fireworks
+          pause automatically when you switch tabs (<code>visibilitychange</code>) or enable reduced motion, keeping
+          CPU usage near zero. In the food section, cards are grouped dynamically by province and revealed with an
+          <code>IntersectionObserver</code> as you scroll—so 29 dishes feel calm and editorial rather than overwhelming.
+        </p>
 
-        <div class="post-end">
-          <p>Hungry now? Head back and explore all 29 regional dishes.</p>
-          <a class="back-btn" href="../">← Explore the Atlas</a>
+        <h2>Cloudinary: the media &amp; audio backbone</h2>
+        <p>
+          When you build a visual site with dozens of food photographs and an audio soundtrack, two problems show up
+          immediately: bloated Git repositories and cross-origin audio errors. Cloudinary solved both without adding a
+          backend.
+        </p>
+        <p>
+          All curated dish photography lives in a <code>food/</code> folder and the folk soundtrack lives in a
+          <code>folk/</code> folder on Cloudinary. Delivery is pure URL-building—no server-side image processing and no
+          private API keys in client code:
+        </p>
+        <pre class="snippet"><code>// Auto-format (AVIF/WebP), auto-quality, and smart-cropped dish delivery
+`https://res.cloudinary.com/&lt;cloud-name&gt;/image/upload/c_fill,g_auto,w_800/f_auto/q_auto/food/${dishId}.jpg`</code></pre>
+        <ul>
+          <li><strong><code>f_auto</code> &amp; <code>q_auto</code></strong> automatically serve the lightest modern format and compression for each visitor's browser.</li>
+          <li><strong><code>c_fill,g_auto</code></strong> frames each dish neatly inside its card without cutting off the food.</li>
+          <li><strong>CORS-safe audio streaming</strong> via Cloudinary's <code>/video/upload/</code> endpoint lets the browser's <code>&lt;audio&gt;</code> element load our folk track cleanly with <code>crossorigin="anonymous"</code>—something embedded YouTube iframes never allow.</li>
+        </ul>
+
+        <h2>Turning folk music into a live hero visualizer</h2>
+        <p>
+          Our first prototype used embedded YouTube videos for background music. It worked, but video iframes added
+          visual clutter and blocked any real-time audio processing.
+        </p>
+        <p>
+          Switching to a direct Cloudinary MP3 stream unlocked the <strong>Web Audio API</strong>. The moment a visitor
+          clicks <strong>PLAY SONG</strong>, the audio stream passes through a real-time signal chain:
+        </p>
+        <pre class="snippet"><code>audioCtx      = new (window.AudioContext || window.webkitAudioContext)();
+source        = audioCtx.createMediaElementSource(folkAudio);
+lowpassFilter = audioCtx.createBiquadFilter();
+lowpassFilter.type = "lowpass";
+
+analyser = audioCtx.createAnalyser();
+analyser.fftSize = 128;
+
+source.connect(lowpassFilter);
+lowpassFilter.connect(analyser);
+analyser.connect(audioCtx.destination);</code></pre>
+        <p>
+          The <code>BiquadFilterNode</code> lets us soften the highs for warm ambient playback, while the
+          <code>AnalyserNode</code> feeds a 48-bar gradient canvas right beneath the hero title at 60 fps.
+        </p>
+
+        <h2>Deploying</h2>
+        <p>
+          Because the entire app is plain HTML, CSS, and JavaScript, deploying is effortless. Pushing to GitHub
+          triggers an automatic static deployment on Vercel with zero build configuration—and static sub-pages like
+          <code>/blog</code> work out of the box.
+        </p>
+
+        <h2>What I learned</h2>
+        <ul>
+          <li><strong>Push media work to the edge.</strong> Cloudinary turned resizing, format negotiation, and CORS-friendly audio streaming into simple URLs—keeping the repository clean and the frontend zero-build.</li>
+          <li><strong>Direct audio beats video embeds.</strong> Moving the folk soundtrack from a video iframe to a Cloudinary MP3 stream cut clutter and unlocked the Web Audio API visualizer.</li>
+          <li><strong>Security is simplest when secrets never exist on the client.</strong> Using public CDN delivery URLs and scoped unsigned presets means no API keys or secrets ever touch the browser.</li>
+          <li><strong>Small details make a static page feel alive.</strong> A subtle Ajrak pattern, soft fireworks, flip-card stories, and a glowing beat bar turn a simple list of dishes into a place you want to linger.</li>
+        </ul>
+
+        <h2>Try it</h2>
+        <p>
+          Open it in any modern browser—click <strong>PLAY SONG</strong> in the top bar for the folk soundtrack, hover
+          or tap any dish card to read its story, and scroll through all seven regional sections.
+        </p>
+        <div class="links-row">
+          <a class="post-btn" href="../">← Explore Flavours of Pakistan</a>
+          <a class="post-btn" href="https://github.com/iadeelabbas/flavours-of-pakistan" target="_blank" rel="noreferrer">View Repo on GitHub ↗</a>
         </div>
+        <p class="signoff">
+          External photographs are credited to Wikimedia Commons contributors on the back of each card. If you're from
+          Pakistan, I hope it tastes a little like home. If you're not — <em>khush amdeed</em>. Welcome.
+        </p>
       </article>
     </main>
 
