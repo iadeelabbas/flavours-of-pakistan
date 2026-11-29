@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#061712" />
+    <meta name="description" content="Explore the regional dishes, flavours, and food traditions of Pakistan." />
+    <title>Flavours of Pakistan — Regional Food Atlas</title>
+
+    <!-- Open Graph / social preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Flavours of Pakistan — Regional Food Atlas" />
+    <meta property="og:description" content="Explore the regional dishes, flavours, and food traditions of Pakistan." />
+    <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/5/5a/%22Hyderabadi_Dum_Biryani%22.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Flavours of Pakistan — Regional Food Atlas" />
+    <meta name="twitter:description" content="Explore the regional dishes, flavours, and food traditions of Pakistan." />
+
+    <!-- Inline SVG favicon: a small green crescent -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23061712'/%3E%3Cpath d='M22 10a9 9 0 1 1-12 12 7 7 0 1 0 12-12Z' fill='%23bccd9b'/%3E%3C/svg%3E" />
+
+    <link rel="preconnect" href="https://upload.wikimedia.org" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=23" />
+    <script src="app.js?v=28" defer></script>
+  </head>
+  <body>
+    <div class="cosmos-background" aria-hidden="true">
+      <span class="cosmos-nebula"></span>
+      <span class="cosmos-stars"></span>
+      <span class="cosmos-comet"></span>
+      <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
+    </div>
+    <div class="scroll-progress" id="scroll-progress"></div>
+    <header class="topbar">
+      <a class="wordmark" href="#top"><span class="wordmark-mark">P</span><span>PAKISTAN</span></a>
+      <span class="topbar-note">REGIONAL CUISINE <i></i> PAKISTAN</span>
+      <div class="topbar-right">
+        <a class="top-link" href="#food">THE DISHES <span>↓</span></a>
+        <button class="speaker-btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="Play folk music">
+          <!-- speaker SVG -->
+          <svg class="speaker-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path class="speaker-shape" d="M3 9.5h3.5L11 5v14l-4.5-4.5H3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="currentColor" fill-opacity=".15"/>
+            <path class="wave wave-1" d="M14 9a4 4 0 0 1 0 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path class="wave wave-2" d="M16.5 6.5a8 8 0 0 1 0 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <line class="mute-x x1" x1="14" y1="9" x2="20" y2="15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <line class="mute-x x2" x1="20" y1="9" x2="14" y2="15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span class="speaker-label" id="speaker-label">PLAY SONG</span>
+        </button>
+      </div>
+      <audio id="folk-audio" crossorigin="anonymous" preload="auto" loop
+        src="https://res.cloudinary.com/kqkkasyp/video/upload/folk/alif-allah-jugni.mp3">
+      </audio>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-title">
+          <h1>Flavours of<br />Pakistan</h1>
+          <canvas class="hero-beat-canvas" id="beat-canvas" aria-hidden="true"></canvas>
+          <a href="#food" class="hero-cta"><span>EXPLORE THE DISHES</span><b>↓</b></a>
+        </div>
+        <!-- floating music nudge -->
+        <div class="music-nudge" id="music-nudge" aria-hidden="true">
+          <span class="music-nudge-icon">♪</span>
+          <span class="music-nudge-text">Play traditional<br>folk music</span>
+          <span class="music-nudge-arrow">→</span>
+        </div>
+      </section>
+
+      <section class="food" id="food" aria-labelledby="food-title">
+        <div class="food-heading">
+          <div>
+            <span class="food-kicker">PAKISTANI DISHES BY REGION</span>
+            <h2 id="food-title">A taste of <em>home.</em></h2>
+          </div>
+
+        </div>
+        <div class="food-grid">
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Hyderabadi dum biryani. Fragrant, spiced rice cooked dum-style, enjoyed across Pakistan. Photo by Mahi Tatavarty, CC BY-SA 4.0.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/%22Hyderabadi_Dum_Biryani%22.jpg" alt="Hyderabadi dum biryani served with raita and chutney" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">HYDERABAD, INDIA · POPULAR IN PAKISTAN</span>
+                <span class="photo-story-title">Hyderabadi Dum Biryani</span>
+                <span class="photo-story-description">Fragrant, spiced rice cooked dum-style, enjoyed at gatherings across Pakistan.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:%22Hyderabadi_Dum_Biryani%22.jpg" target="_blank" rel="noreferrer">PHOTO · MAHI TATAVARTY · CC BY-SA 4.0 ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Across Pakistan, nihari. A slow-cooked meat stew finished with ginger and green chilies.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Nalli_Nihari_India.jpg" alt="Nihari, slow-cooked meat stew with bone marrow and spices" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">ACROSS PAKISTAN · SLOW COOKED</span>
+                <span class="photo-story-title">Nihari</span>
+                <span class="photo-story-description">A long-simmered meat stew, often finished with ginger, chilies, and fresh herbs.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:Nalli_Nihari_India.jpg" target="_blank" rel="noreferrer">PHOTO &amp; LICENSE · WIKIMEDIA COMMONS ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Multan, Punjab, sohan halwa. A dense sweet made with milk, sugar, ghee, and nuts.">
+              <img src="https://res.cloudinary.com/kqkkasyp/image/upload/v1795965230/food/sohan-halwa.jpg" alt="Sohan halwa, a dense golden sweet from Multan" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">MULTAN, PUNJAB · SWEET SPECIALITY</span>
+                <span class="photo-story-title">Sohan Halwa</span>
+                <span class="photo-story-description">A famous Multani confection with a dense, chewy texture and rich, nutty sweetness.</span>
+                <a class="photo-story-credit" href="https://superchef.pk/multani-sohan-halwa-sohan-halwa-recipe-how-to-make-sohan-halwa" target="_blank" rel="noreferrer">RECIPE · SOOPERCHEF.PK ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Sindh, Sindhi biryani. Spiced meat and basmati rice with potatoes, tomatoes, and warming spices.">
+              <img src="assets/food/biryani.png" alt="Sindhi biryani, a spiced rice and meat dish from Sindh" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">SINDH · SPICED RICE</span>
+                <span class="photo-story-title">Sindhi Biryani</span>
+                <span class="photo-story-description">A Sindhi rice dish layered with spiced meat, potatoes, tomatoes, and fragrant basmati.</span>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Across Pakistan, haleem. A slow-cooked, hearty blend of grains, lentils, meat, and spices.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Pakistani_Haleem_served_with_garnish.jpg" alt="Pakistani haleem served with fresh garnishes" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">ACROSS PAKISTAN · SLOW-COOKED STEW</span>
+                <span class="photo-story-title">Haleem</span>
+                <span class="photo-story-description">A hearty, slow-cooked blend of grains, lentils, meat, and spices, popular at gatherings and in Ramadan.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:Pakistani_Haleem_served_with_garnish.jpg" target="_blank" rel="noreferrer">PHOTO &amp; LICENSE · WIKIMEDIA COMMONS ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Baloch cuisine, sajji. Traditionally seasoned meat roasted whole and served with bread or rice. Photograph by Miansari66, CC0.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Sajji.JPG" alt="Sajji, a whole roasted meat dish associated with Baloch cuisine" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">BALOCH CUISINE · ROASTED MEAT</span>
+                <span class="photo-story-title">Sajji</span>
+                <span class="photo-story-description">Traditionally seasoned whole meat, roasted and served with bread or rice; a signature Baloch dish.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:Sajji.JPG" target="_blank" rel="noreferrer">PHOTO · MIANSARI66 · CC0 ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Across Pakistan, paya. A rich, slow-cooked trotters stew served with naan.">
+              <img src="paye.jpg" alt="A bowl of slow-cooked paya stew with naan and fresh herbs" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">ACROSS PAKISTAN · SLOW-SIMMERED STEW</span>
+                <span class="photo-story-title">Paya</span>
+                <span class="photo-story-description">A deeply flavoured trotters stew, cooked slowly until the broth turns rich and warming.</span>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Sindh, sai bhaji. A gentle, hearty stew of leafy greens and lentils. Photograph by Miansari66, public domain.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/c/c6/Sindhi_Sai_Bhaji.JPG" alt="Sai bhaji, a Sindhi greens and lentil stew" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">SINDH · GREENS &amp; LENTILS</span>
+                <span class="photo-story-title">Sai Bhaji</span>
+                <span class="photo-story-description">A comforting Sindhi stew of leafy greens and lentils, gently spiced and slow-cooked.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:Sindhi_Sai_Bhaji.JPG" target="_blank" rel="noreferrer">PHOTO · MIANSARI66 · PUBLIC DOMAIN ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Punjab, tandoori chicken. Yogurt-marinated chicken roasted in a clay tandoor.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/Chickentandoori.jpg" alt="Chicken roasted in a tandoor with a spiced marinade" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">PUNJAB · TANDOOR CLASSIC</span>
+                <span class="photo-story-title">Tandoori Chicken</span>
+                <span class="photo-story-description">Chicken marinated with yogurt and spices, then roasted in the intense heat of a clay tandoor.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:Chickentandoori.jpg" target="_blank" rel="noreferrer">PHOTO &amp; LICENSE · WIKIMEDIA COMMONS ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Punjab, saag and makki di roti. Slow-cooked greens with corn flatbread, a much-loved Punjabi winter meal.">
+              <img src="saag.jpeg" alt="Saag served with makki di roti and traditional sides" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">PUNJAB · WINTER CLASSIC</span>
+                <span class="photo-story-title">Saag &amp; makki di roti</span>
+                <span class="photo-story-description">Slow-cooked greens with corn flatbread, a much-loved Punjabi winter meal.</span>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Punjab, halwa puri. Crisp puris served with sweet halwa and savoury chickpeas, a popular Punjabi breakfast.">
+              <img src="HalwaPuri.jpeg" alt="Halwa, puri, chickpeas, and accompaniments in a breakfast spread" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">PUNJAB · BREAKFAST TABLE</span>
+                <span class="photo-story-title">Halwa Puri</span>
+                <span class="photo-story-description">Crisp puris served with sweet halwa and savoury chickpeas, a popular Punjabi breakfast.</span>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Khyber Pakhtunkhwa, Peshawar chapli kebab. Broad, spiced minced-meat patties associated with Peshawar.">
+              <img src="kabab.jpg" alt="Flat, spiced chapli kebabs served with salad" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">KHYBER PAKHTUNKHWA · PESHAWAR</span>
+                <span class="photo-story-title">Chapli Kebab</span>
+                <span class="photo-story-description">Broad, spiced minced-meat patties strongly associated with Peshawar.</span>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Across Pakistan, samosa. A crisp pastry filled with spiced potato or meat, served as a street snack.">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Samosas%2C_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_%2801%29.jpg/330px-Samosas%2C_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_%2801%29.jpg" alt="Golden samosas, a popular street snack across Pakistan" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">ACROSS PAKISTAN · STREET SNACK</span>
+                <span class="photo-story-title">Samosa</span>
+                <span class="photo-story-description">Crisp, flaky pastry wrapped around a warmly spiced potato or meat filling.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:Samosas,_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_(01).jpg" target="_blank" rel="noreferrer">PHOTO &amp; LICENSE · WIKIMEDIA COMMONS ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Kashmir, rogan josh. A fragrant, slow-braised mutton curry from Kashmiri cuisine.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/Rogan_Josh_Kashmiri.jpg" alt="Kashmiri rogan josh, a fragrant red mutton curry" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">KASHMIR · WAZWAN FAVOURITE</span>
+                <span class="photo-story-title">Rogan Josh</span>
+                <span class="photo-story-description">A fragrant, slow-braised mutton curry coloured with Kashmiri chillies and warming spices.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:Rogan_Josh_Kashmiri.jpg" target="_blank" rel="noreferrer">PHOTO &amp; LICENSE · WIKIMEDIA COMMONS ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Across Pakistan, zarda. Sweet, fragrant rice often served at family gatherings and festive meals.">
+              <img src="zarda.jpg" alt="Golden sweet rice garnished with nuts and dried fruit" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">ACROSS PAKISTAN · CELEBRATION SWEET</span>
+                <span class="photo-story-title">Zarda</span>
+                <span class="photo-story-description">Sweet, fragrant rice often served at family gatherings and festive meals.</span>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Kashmir, noon chai. A traditional salted tea brewed with green tea, milk, and a pinch of baking soda.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/The_Great_Kashmiri_Salt_tea.png" alt="A cup of pink Kashmiri noon chai" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">KASHMIR · SALTED PINK TEA</span>
+                <span class="photo-story-title">Noon Chai</span>
+                <span class="photo-story-description">A distinctive Kashmiri tea brewed with green tea leaves, milk, and a pinch of baking soda.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:The_Great_Kashmiri_Salt_tea.png" target="_blank" rel="noreferrer">PHOTO &amp; LICENSE · WIKIMEDIA COMMONS ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Across Pakistan, kheer. Creamy rice pudding flavoured with cardamom and nuts.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Kheer.jpg" alt="Kheer, creamy rice pudding garnished with nuts" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">ACROSS PAKISTAN · RICE PUDDING</span>
+                <span class="photo-story-title">Kheer</span>
+                <span class="photo-story-description">Creamy rice pudding simmered with milk and sugar, often scented with cardamom and topped with nuts.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:Kheer.jpg" target="_blank" rel="noreferrer">PHOTO &amp; LICENSE · WIKIMEDIA COMMONS ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Across Pakistan, mutton karahi. Meat cooked with tomatoes, ginger, and green chilies in a karahi, made for sharing.">
+              <img src="Karahi.webp" alt="Mutton karahi with green chilies, ginger, and flatbread" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">ACROSS PAKISTAN · SHARED SUPPER</span>
+                <span class="photo-story-title">Mutton Karahi</span>
+                <span class="photo-story-description">Meat cooked with tomatoes, ginger, and green chilies in a karahi, made for sharing.</span>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Gilgit-Baltistan, Hunza seekh kebabs. Spiced minced meat shaped on skewers and grilled.">
+              <img src="assets/food/seekh-kebab.png" alt="Seekh kebabs on a grill, Hunza style" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">GILGIT-BALTISTAN · HUNZA STREET FOOD</span>
+                <span class="photo-story-title">Hunza Seekh Kebabs</span>
+                <span class="photo-story-description">Spiced minced meat shaped around skewers and grilled, a street-food favourite in Karimabad, Hunza.</span>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Afghan-origin Kabuli pulao, popular across the Khyber Pakhtunkhwa and Afghanistan border region. Rice cooked with meat, carrots, and raisins.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/d/dd/Afghan_Palo.jpg" alt="Kabuli pulao with meat, carrots, and raisins" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">KHYBER REGION · AFGHAN-ORIGIN PILAF</span>
+                <span class="photo-story-title">Kabuli Pulao</span>
+                <span class="photo-story-description">Afghan-origin pilaf with fragrant rice, meat, carrots, and raisins, enjoyed across the region.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:Afghan_Palo.jpg" target="_blank" rel="noreferrer">PHOTO &amp; LICENSE · WIKIMEDIA COMMONS ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Across Pakistan, pulao with kebab. Fragrant rice served with grilled kebabs for a hearty shared meal.">
+              <img src="pulao.jpeg" alt="Pulao rice served with grilled kebabs" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">ACROSS PAKISTAN · RICE &amp; GRILL</span>
+                <span class="photo-story-title">Pulao with kebab</span>
+                <span class="photo-story-description">Fragrant rice served with grilled kebabs for a hearty shared meal.</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- ── Seasonal & Street ───────────────────────────────── -->
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Punjab, Gajrela. A slow-cooked winter carrot pudding sweetened with jaggery and milk.">
+              <img src="https://res.cloudinary.com/kqkkasyp/image/upload/food/gajar-halwa.jpg" alt="Gajrela, a golden carrot halwa" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">PUNJAB · WINTER SWEET</span>
+                <span class="photo-story-title">Gajrela</span>
+                <span class="photo-story-description">Slow-cooked winter carrots simmered with milk, jaggery, and cardamom until thick and fragrant.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:Gajar_ka_halwa.jpg" target="_blank" rel="noreferrer">PHOTO &amp; LICENSE · WIKIMEDIA COMMONS ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Across Pakistan, Doodh Patti Chai. A strong milk tea simmered without water, the daily ritual of Pakistan.">
+              <img src="https://res.cloudinary.com/kqkkasyp/image/upload/food/doodh-patti-chai.jpg" alt="A glass of doodh patti chai, strong milky tea" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">ACROSS PAKISTAN · DAILY RITUAL</span>
+                <span class="photo-story-title">Doodh Patti Chai</span>
+                <span class="photo-story-description">Pure milk tea simmered on the stovetop — no water, just tea leaves, milk, and sugar. The heartbeat of daily Pakistan.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:Doodh_patti_chai.jpg" target="_blank" rel="noreferrer">PHOTO &amp; LICENSE · WIKIMEDIA COMMONS ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Lahore street food, Chaat. Crisp puri pieces tossed with chickpeas, tamarind, yogurt, and chutneys.">
+              <img src="https://res.cloudinary.com/kqkkasyp/image/upload/food/chaat.jpg" alt="Dahi Puri chaat with chutneys and yogurt" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">LAHORE · STREET FOOD</span>
+                <span class="photo-story-title">Chaat</span>
+                <span class="photo-story-description">Crisp puri pieces layered with spiced chickpeas, yogurt, tamarind, and mint chutney — Lahore's most loved street snack.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:Dahi_puri.jpg" target="_blank" rel="noreferrer">PHOTO &amp; LICENSE · WIKIMEDIA COMMONS ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Punjab, Lassi. A thick, frothy yogurt drink served sweet or salted, the summer staple of Punjab.">
+              <img src="https://res.cloudinary.com/kqkkasyp/image/upload/food/lassi.jpg" alt="A tall glass of frothy lassi" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">PUNJAB · SUMMER DRINK</span>
+                <span class="photo-story-title">Lassi</span>
+                <span class="photo-story-description">Thick churned yogurt blended with water and served sweet, salted, or mango-flavoured — the summer drink of Punjab.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:Mango_lassi.jpg" target="_blank" rel="noreferrer">PHOTO &amp; LICENSE · WIKIMEDIA COMMONS ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Across Pakistan, Phirni. A silky ground-rice pudding set in clay bowls and served chilled.">
+              <img src="https://res.cloudinary.com/kqkkasyp/image/upload/food/phirni.jpg" alt="Phirni in a clay bowl garnished with pistachios" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">ACROSS PAKISTAN · FESTIVE DESSERT</span>
+                <span class="photo-story-title">Phirni</span>
+                <span class="photo-story-description">Silky ground-rice pudding set overnight in clay bowls, chilled and finished with crushed pistachios.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:Phirni.jpg" target="_blank" rel="noreferrer">PHOTO &amp; LICENSE · WIKIMEDIA COMMONS ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="KPK, Sheermal. A saffron-scented flatbread baked in a tandoor, served with tea or qorma.">
+              <img src="https://res.cloudinary.com/kqkkasyp/image/upload/food/sheermal.jpg" alt="Sheermal, a saffron-tinted sweet flatbread" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">KHYBER PAKHTUNKHWA · FESTIVE BREAD</span>
+                <span class="photo-story-title">Sheermal</span>
+                <span class="photo-story-description">Saffron-scented, milk-enriched flatbread baked in a tandoor — served with qorma or alongside afternoon tea.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:Sheermal.jpg" target="_blank" rel="noreferrer">PHOTO &amp; LICENSE · WIKIMEDIA COMMONS ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Across Pakistan, Qeema Naan. Minced meat stuffed inside a layered naan baked in a clay tandoor.">
+              <img src="https://res.cloudinary.com/kqkkasyp/image/upload/food/qeema-naan.jpg" alt="Qeema naan, minced meat stuffed flatbread" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">ACROSS PAKISTAN · TANDOOR BREAD</span>
+                <span class="photo-story-title">Qeema Naan</span>
+                <span class="photo-story-description">Spiced minced meat sealed inside layered naan dough and baked in a hot tandoor until charred and fragrant.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:Qeema_naan.jpg" target="_blank" rel="noreferrer">PHOTO &amp; LICENSE · WIKIMEDIA COMMONS ↗</a>
+              </span>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="food-visual" tabindex="0" role="group" aria-label="Sindh and Punjab, Mithai — a tray of traditional Pakistani sweets.">
+              <img src="https://res.cloudinary.com/kqkkasyp/image/upload/food/mithai.png" alt="A tray of colourful Pakistani mithai sweets" loading="lazy" decoding="async" />
+              <span class="photo-story">
+                <span class="photo-story-region">ACROSS PAKISTAN · SWEET TRAY</span>
+                <span class="photo-story-title">Mithai</span>
+                <span class="photo-story-description">The collective name for Pakistani confections — barfi, ladoo, jalebi, peda — gifted at celebrations and laid out for every guest.</span>
+                <a class="photo-story-credit" href="https://commons.wikimedia.org/wiki/File:Barfi_(Mithai).jpg" target="_blank" rel="noreferrer">PHOTO &amp; LICENSE · WIKIMEDIA COMMONS ↗</a>
+              </span>
+            </div>
+          </article>
+        </div>
+
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="wordmark" href="#top"><span class="wordmark-mark">P</span><span>PAKISTAN</span></a>
+      <span>REGIONAL FLAVOURS, SHARED STORIES</span>
+    </footer>
+
+    <div class="viewfinder" id="viewfinder" aria-hidden="true">
+      <svg viewBox="0 0 32 30" role="presentation">
+        <path d="M5 11 3.8 3.5 11 7a13 13 0 0 1 10 0l7.2-3.5L27 11a11 11 0 1 1-22 0Z" />
+        <path d="M10 15h.1M22 15h.1M12 20q4 3 8 0M3 16l5 1M4 20l5-.5M29 16l-5 1M28 20l-5-.5" />
+      </svg>
+    </div>
+
+  </body>
+</html>
