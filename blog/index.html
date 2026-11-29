@@ -6,38 +6,24 @@
     <meta name="theme-color" content="#061712" />
     <meta
       name="description"
-      content="Behind the build of Flavours of Pakistan: how we used Cloudinary for regional dish photography, CORS-enabled folk audio streaming, and Web Audio API visualization."
+      content="How Flavours of Pakistan uses the Cloudinary API for optimized regional dish delivery, CORS-enabled folk audio streaming, and Web Audio visualization."
     />
-    <title>Behind the Build — How We Used Cloudinary · Flavours of Pakistan</title>
-
-    <meta property="og:type" content="article" />
-    <meta property="og:title" content="Behind the Build: Powering Flavours of Pakistan with Cloudinary" />
-    <meta
-      property="og:description"
-      content="How we combined Cloudinary media delivery, unsigned presets, and the Web Audio API to build a zero-build Pakistani regional food atlas."
-    />
-    <meta
-      property="og:image"
-      content="https://res.cloudinary.com/kqkkasyp/image/upload/f_auto,q_auto,w_1200,h_630,c_fill,g_auto/food/doodh-patti-chai.jpg"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
+    <title>Cloudinary API Architecture · Flavours of Pakistan</title>
 
     <link
       rel="icon"
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23061712'/%3E%3Cpath d='M22 10a9 9 0 1 1-12 12 7 7 0 1 0 12-12Z' fill='%23bccd9b'/%3E%3C/svg%3E"
     />
-
-    <link rel="preconnect" href="https://res.cloudinary.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="../styles.css?v=23" />
 
     <style>
       .blog-wrap {
-        width: min(860px, 90vw);
+        width: min(820px, 90vw);
         margin: 0 auto;
-        padding: 132px 0 96px;
+        padding: 124px 0 88px;
         position: relative;
         z-index: 2;
       }
@@ -57,9 +43,8 @@
         background: #d4bd7b99;
       }
       .blog-header h1 {
-        margin: 18px 0 18px;
-        font: 500 clamp(2.2rem, 5.2vw, 3.8rem)/1.08 var(--serif);
-        letter-spacing: -0.015em;
+        margin: 16px 0 14px;
+        font: 500 clamp(2rem, 4.8vw, 3.3rem)/1.1 var(--serif);
         color: var(--paper);
       }
       .blog-header h1 em {
@@ -67,35 +52,19 @@
         color: var(--green);
       }
       .blog-lead {
-        margin: 0 0 28px;
-        max-width: 66ch;
+        margin: 0;
+        max-width: 64ch;
         color: #d6dfd2cc;
-        font-size: clamp(1rem, 1.4vw, 1.14rem);
-        line-height: 1.72;
-      }
-      .blog-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px 18px;
-        padding: 14px 0;
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-        color: var(--muted);
-        font: 500 11px/1.4 "Space Grotesk", var(--sans);
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-      .blog-meta span strong {
-        color: var(--paper);
-        font-weight: 600;
+        font-size: 1.02rem;
+        line-height: 1.7;
       }
       .blog-body {
-        margin-top: 44px;
+        margin-top: 38px;
         display: grid;
-        gap: 38px;
+        gap: 28px;
       }
       .blog-section {
-        padding: 28px 30px;
+        padding: 26px 28px;
         background: rgba(10, 33, 25, 0.56);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
@@ -104,49 +73,69 @@
       }
       .blog-section h2 {
         margin: 0 0 14px;
-        font: 500 clamp(1.4rem, 2.6vw, 1.85rem)/1.2 var(--serif);
+        font: 500 clamp(1.3rem, 2.4vw, 1.7rem)/1.2 var(--serif);
         color: var(--paper);
       }
       .blog-section h2 .step-num {
         margin-right: 10px;
         color: #d4bd7b;
-        font: 600 12px/1 "Space Grotesk", var(--sans);
+        font: 600 11px/1 "Space Grotesk", var(--sans);
         letter-spacing: 0.16em;
         vertical-align: middle;
       }
       .blog-section p {
-        margin: 0 0 16px;
+        margin: 0 0 14px;
         color: #e4ebe0d9;
-        font-size: 0.98rem;
-        line-height: 1.78;
+        font-size: 0.96rem;
+        line-height: 1.74;
       }
       .blog-section p:last-child {
         margin-bottom: 0;
       }
-      .blog-list {
-        margin: 12px 0 0;
-        padding-left: 18px;
+      .flow-diagram {
         display: grid;
-        gap: 10px;
-        color: #e4ebe0d9;
-        font-size: 0.96rem;
-        line-height: 1.68;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+        margin-top: 16px;
       }
-      .blog-list li strong {
-        color: var(--green);
-        font-weight: 600;
+      .flow-step {
+        position: relative;
+        padding: 14px 16px;
+        background: #061a14d9;
+        border: 1px solid #ffffff1a;
+        border-top: 2px solid var(--green);
+        border-radius: 4px;
+      }
+      .flow-step span {
+        display: block;
+        margin-bottom: 6px;
+        color: #d4bd7b;
+        font: 600 10px/1 "Space Grotesk", var(--sans);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .flow-step strong {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 0.93rem;
+        color: var(--paper);
+      }
+      .flow-step small {
+        color: var(--muted);
+        font-size: 0.81rem;
+        line-height: 1.5;
       }
       .code-block {
-        margin: 18px 0;
-        padding: 16px 18px;
+        margin: 16px 0;
+        padding: 15px 17px;
         overflow-x: auto;
         background: #04100ce6;
         border: 1px solid #ffffff1c;
         border-left: 2px solid var(--green);
         border-radius: 4px;
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 0.84rem;
-        line-height: 1.65;
+        font-size: 0.83rem;
+        line-height: 1.62;
         color: #d8ead0;
       }
       .code-label {
@@ -166,101 +155,20 @@
         font-size: 0.86em;
         color: var(--green);
       }
-      .pipeline-grid {
-        margin-top: 18px;
+      .blog-list {
+        margin: 10px 0 0;
+        padding-left: 18px;
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-        gap: 12px;
-      }
-      .pipeline-node {
-        padding: 14px 16px;
-        background: #061a14cc;
-        border: 1px solid #ffffff18;
-        border-radius: 4px;
-      }
-      .pipeline-node span {
-        display: block;
-        margin-bottom: 6px;
-        color: #d4bd7b;
-        font: 600 10px/1 "Space Grotesk", var(--sans);
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-      .pipeline-node strong {
-        display: block;
-        margin-bottom: 4px;
+        gap: 8px;
+        color: #e4ebe0d9;
         font-size: 0.94rem;
-        color: var(--paper);
+        line-height: 1.65;
       }
-      .pipeline-node small {
-        color: var(--muted);
-        font-size: 0.82rem;
-        line-height: 1.5;
-      }
-      .demo-strip {
-        margin-top: 20px;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-        gap: 12px;
-      }
-      .demo-card {
-        margin: 0;
-        overflow: hidden;
-        border: 1px solid #d4bd7b33;
-        border-radius: 4px;
-        background: #04100c;
-      }
-      .demo-card img {
-        width: 100%;
-        aspect-ratio: 4 / 3;
-        object-fit: cover;
-        display: block;
-      }
-      .demo-card figcaption {
-        padding: 9px 11px;
-        color: #d3ddc2cc;
-        font: 500 10px/1.4 "Space Grotesk", var(--sans);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-      .blog-cta-bar {
-        margin-top: 14px;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 24px 28px;
-        background: linear-gradient(135deg, rgba(23, 65, 47, 0.52), rgba(10, 33, 25, 0.72));
-        border: 1px solid #bccd9b44;
-        border-radius: 6px;
-      }
-      .blog-cta-bar p {
-        margin: 0;
-        font: 500 1.05rem/1.4 var(--serif);
-        color: var(--paper);
-      }
-      .blog-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 12px 18px;
-        border: 1px solid var(--green);
-        border-radius: 2px;
-        background: #0a2119c8;
-        color: var(--paper);
-        font: 600 10px/1 "Space Grotesk", var(--sans);
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        transition: background 0.2s, color 0.2s;
-      }
-      .blog-btn:hover,
-      .blog-btn:focus-visible {
-        background: var(--green);
-        color: var(--night);
+      .blog-list li strong {
+        color: var(--green);
       }
       @media (max-width: 640px) {
-        .blog-wrap { padding: 104px 0 72px; }
+        .blog-wrap { padding: 98px 0 68px; }
         .blog-section { padding: 20px 18px; }
       }
     </style>
@@ -275,7 +183,7 @@
 
     <header class="topbar">
       <a class="wordmark" href="../"><span class="wordmark-mark">P</span><span>PAKISTAN</span></a>
-      <span class="topbar-note">BEHIND THE BUILD <i></i> CLOUDINARY</span>
+      <span class="topbar-note">ARCHITECTURE <i></i> CLOUDINARY API</span>
       <div class="topbar-right">
         <a class="top-link" href="../#food">THE DISHES <span>↗</span></a>
         <a class="top-link" href="../">HOME <span>←</span></a>
@@ -285,109 +193,83 @@
     <main class="blog-wrap" id="top">
       <article>
         <header class="blog-header">
-          <span class="blog-kicker">ENGINEERING LOG · CLOUDINARY × VERCEL</span>
-          <h1>How We Used <em>Cloudinary</em> to Build Flavours of Pakistan</h1>
+          <span class="blog-kicker">SYSTEM FLOW · CLOUDINARY API</span>
+          <h1>How <em>Cloudinary</em> Powers Flavours of Pakistan</h1>
           <p class="blog-lead">
-            <strong>Flavours of Pakistan</strong> is a zero-build, interactive regional food atlas celebrating 29 dishes
-            across Punjab, Sindh, Balochistan, Khyber Pakhtunkhwa, Kashmir, and Gilgit-Baltistan—paired with traditional
-            Pakistani folk music and a live audio-reactive hero visualizer. Here is how Cloudinary powers its media
-            delivery, CORS-safe audio streaming, and effortless static deployment on Vercel.
+            A technical breakdown of the media pipeline behind Flavours of Pakistan—covering how the Cloudinary
+            Delivery URL API and Upload API handle regional food imagery, CORS-safe folk audio streaming, and
+            real-time Web Audio API processing.
           </p>
-          <div class="blog-meta">
-            <span>Stack: <strong>HTML · CSS · Vanilla JS · Web Audio API</strong></span>
-            <span>Media Cloud: <strong>Cloudinary</strong></span>
-            <span>Hosting: <strong>GitHub → Vercel</strong></span>
-          </div>
         </header>
 
         <div class="blog-body">
           <section class="blog-section">
-            <h2><span class="step-num">01</span>The Challenge: Heavy Assets, Video Embeds &amp; CORS Walls</h2>
+            <h2><span class="step-num">01</span>End-to-End Media Flow</h2>
             <p>
-              Our first prototype mixed local food images with embedded YouTube music videos for the background folk
-              soundtrack. While that worked for an initial draft, it introduced three immediate bottlenecks:
+              Every visual and audio asset flows through Cloudinary's edge CDN before reaching the browser, keeping
+              the frontend lightweight and free of server-side media processing.
             </p>
+            <div class="flow-diagram">
+              <div class="flow-step">
+                <span>Step 1 · Ingest</span>
+                <strong>Cloudinary Storage</strong>
+                <small>Assets are organized into <code class="inline-code">food/</code> (images) and <code class="inline-code">folk/</code> (audio) folders.</small>
+              </div>
+              <div class="flow-step">
+                <span>Step 2 · Transform</span>
+                <strong>Delivery URL API</strong>
+                <small>URL parameters apply format, quality, and crop transformations on the fly at the edge.</small>
+              </div>
+              <div class="flow-step">
+                <span>Step 3 · Stream</span>
+                <strong>CORS-Safe CDN</strong>
+                <small>Images lazy-load into dish cards; folk MP3 streams with CORS headers into <code class="inline-code">&lt;audio&gt;</code>.</small>
+              </div>
+              <div class="flow-step">
+                <span>Step 4 · Process</span>
+                <strong>Web Audio API</strong>
+                <small>The browser routes the stream through a low-pass filter and FFT analyser to drive the hero beat canvas.</small>
+              </div>
+            </div>
+          </section>
+
+          <section class="blog-section">
+            <h2><span class="step-num">02</span>Cloudinary Image Delivery API</h2>
+            <p>
+              Regional dish photographs are requested through Cloudinary's Transformation URL API. Instead of
+              pre-generating multiple image sizes, transformation parameters are chained directly in the delivery
+              URL and cached on the CDN on first request:
+            </p>
+            <div class="code-block">
+              <span class="code-label">Image Delivery URL Pattern</span>
+              <pre style="margin: 0;"><code>https://res.cloudinary.com/&lt;CLOUD_NAME&gt;/image/upload/c_fill,g_auto,w_800/f_auto/q_auto/food/&lt;dish-id&gt;.jpg</code></pre>
+            </div>
             <ul class="blog-list">
-              <li><strong>Bloated Git repositories:</strong> Storing dozens of high-resolution food photographs directly in Git slows down clones, bloats commits, and leaves mobile visitors downloading unoptimized files.</li>
-              <li><strong>YouTube iframes block audio processing:</strong> Embedded video players add heavy scripts, visual clutter, and strict cross-origin isolation—making it impossible to apply a warm low-pass muffle filter or drive a live frequency visualizer.</li>
-              <li><strong>Zero-build simplicity:</strong> We wanted to keep the entire app in plain HTML, CSS, and JavaScript with no bundler or backend server, while still getting CDN-grade image and audio delivery.</li>
+              <li><strong><code class="inline-code">f_auto</code>:</strong> Automatically negotiates the optimal format (AVIF or WebP) per requesting browser.</li>
+              <li><strong><code class="inline-code">q_auto</code>:</strong> Applies perceptual compression to minimize payload size without visible quality loss.</li>
+              <li><strong><code class="inline-code">c_fill,g_auto</code>:</strong> Crops dish photography cleanly to card dimensions while keeping the food centered.</li>
             </ul>
           </section>
 
           <section class="blog-section">
-            <h2><span class="step-num">02</span>Organizing Regional Media in Cloudinary</h2>
+            <h2><span class="step-num">03</span>Cloudinary Audio Delivery &amp; Web Audio Pipeline</h2>
             <p>
-              We moved our newly curated Pakistani dish photography and folk soundtrack into dedicated Cloudinary asset
-              folders under our cloud (<code class="inline-code">kqkkasyp</code>), separating culinary photography
-              (<code class="inline-code">food/</code>) from audio streams (<code class="inline-code">folk/</code>).
-            </p>
-            <div class="pipeline-grid">
-              <div class="pipeline-node">
-                <span>Image Assets</span>
-                <strong>food/ Folder</strong>
-                <small>Gajrela, Doodh Patti Chai, Chaat, Lassi, Phirni, Sheermal, Qeema Naan, Mithai &amp; Sohan Halwa.</small>
-              </div>
-              <div class="pipeline-node">
-                <span>Audio Assets</span>
-                <strong>folk/ Folder</strong>
-                <small>Traditional Pakistani folk MP3 (<code class="inline-code">alif-allah-jugni.mp3</code>) served via Cloudinary video/audio delivery.</small>
-              </div>
-              <div class="pipeline-node">
-                <span>Upload Preset</span>
-                <strong>folk_unsigned</strong>
-                <small>Unsigned preset pinned to the <code class="inline-code">folk</code> folder—zero API secrets ever touch client-side code.</small>
-              </div>
-            </div>
-
-            <div class="demo-strip" aria-label="Live Cloudinary on-the-fly image transformations">
-              <figure class="demo-card">
-                <img src="https://res.cloudinary.com/kqkkasyp/image/upload/f_auto,q_auto,w_520,h_390,c_fill,g_auto/food/doodh-patti-chai.jpg" alt="Doodh Patti Chai" loading="lazy" />
-                <figcaption>Doodh Patti · f_auto,q_auto</figcaption>
-              </figure>
-              <figure class="demo-card">
-                <img src="https://res.cloudinary.com/kqkkasyp/image/upload/f_auto,q_auto,w_520,h_390,c_fill,g_auto/food/gajar-halwa.jpg" alt="Gajrela" loading="lazy" />
-                <figcaption>Gajrela · c_fill,g_auto</figcaption>
-              </figure>
-              <figure class="demo-card">
-                <img src="https://res.cloudinary.com/kqkkasyp/image/upload/f_auto,q_auto,w_520,h_390,c_fill,g_auto/food/qeema-naan.jpg" alt="Qeema Naan" loading="lazy" />
-                <figcaption>Qeema Naan · w_520,h_390</figcaption>
-              </figure>
-              <figure class="demo-card">
-                <img src="https://res.cloudinary.com/kqkkasyp/image/upload/f_auto,q_auto,w_520,h_390,c_fill,g_auto/food/mithai.png" alt="Pakistani Mithai" loading="lazy" />
-                <figcaption>Mithai · Auto Format</figcaption>
-              </figure>
-            </div>
-            <p style="margin-top: 14px; font-size: 0.88rem; color: var(--muted);">
-              Every thumbnail above is transformed on the fly at the edge using
-              <code class="inline-code">f_auto,q_auto,w_520,h_390,c_fill,g_auto</code>—automatically serving WebP/AVIF
-              with smart content-aware cropping.
-            </p>
-          </section>
-
-          <section class="blog-section">
-            <h2><span class="step-num">03</span>Streaming Folk Audio into the Web Audio API</h2>
-            <p>
-              Cloudinary treats audio under its <code class="inline-code">/video/upload/</code> delivery endpoint and
-              serves clean CORS headers out of the box. Adding
-              <code class="inline-code">crossorigin="anonymous"</code> to our
-              <code class="inline-code">&lt;audio&gt;</code> element lets the browser's Web Audio API inspect and filter
-              the stream directly without throwing a tainted-origin error:
+              Cloudinary serves audio assets through its <code class="inline-code">/video/upload/</code> endpoint
+              with CORS headers enabled. This allows the browser's <code class="inline-code">&lt;audio&gt;</code>
+              element (<code class="inline-code">crossorigin="anonymous"</code>) to feed directly into the Web Audio
+              API without cross-origin tainting:
             </p>
             <div class="code-block">
-              <span class="code-label">index.html · Cloudinary Audio Element</span>
+              <span class="code-label">Audio Delivery URL Pattern</span>
               <pre style="margin: 0;"><code>&lt;audio id="folk-audio" crossorigin="anonymous" preload="auto" loop
-  src="https://res.cloudinary.com/kqkkasyp/video/upload/folk/alif-allah-jugni.mp3"&gt;
+  src="https://res.cloudinary.com/&lt;CLOUD_NAME&gt;/video/upload/folk/&lt;track-name&gt;.mp3"&gt;
 &lt;/audio&gt;</code></pre>
             </div>
             <p>
-              Once the visitor clicks <strong>PLAY SONG</strong>, <code class="inline-code">app.js</code> builds a
-              real-time signal chain: the Cloudinary stream passes through a
-              <code class="inline-code">BiquadFilterNode</code> (configured as a low-pass filter for warm ambience) and
-              into an <code class="inline-code">AnalyserNode</code> (<code class="inline-code">fftSize = 128</code>)
-              that feeds our 48-bar hero beat canvas at 60 fps.
+              Once playback starts on user interaction, the audio stream flows through three Web Audio nodes:
             </p>
             <div class="code-block">
-              <span class="code-label">app.js · Web Audio Signal Chain</span>
+              <span class="code-label">Signal Chain · MediaElement → Lowpass → Analyser → Speakers</span>
               <pre style="margin: 0;"><code>audioCtx      = new (window.AudioContext || window.webkitAudioContext)();
 source        = audioCtx.createMediaElementSource(folkAudio);
 lowpassFilter = audioCtx.createBiquadFilter();
@@ -400,28 +282,28 @@ source.connect(lowpassFilter);
 lowpassFilter.connect(analyser);
 analyser.connect(audioCtx.destination);</code></pre>
             </div>
+            <p>
+              The <code class="inline-code">BiquadFilterNode</code> softens high frequencies for warm background
+              ambience, while the <code class="inline-code">AnalyserNode</code> samples frequency bins at 60 fps to
+              render the hero beat visualizer.
+            </p>
           </section>
 
           <section class="blog-section">
-            <h2><span class="step-num">04</span>Security &amp; Continuous Deployment on Vercel</h2>
+            <h2><span class="step-num">04</span>Client-Side Security &amp; Unsigned Presets</h2>
             <p>
-              Because the entire frontend is public static HTML and JavaScript, we kept our Cloudinary API key and API
-              secret strictly out of the repository. Only the public cloud name and an unsigned upload preset
-              (<code class="inline-code">folk_unsigned</code>) scoped to the <code class="inline-code">folk</code>
-              folder are ever referenced on the client.
+              Because this is a static client-side application, no Cloudinary API keys or API secrets are stored in
+              the codebase. Any direct browser uploads use an <strong>unsigned upload preset</strong> scoped to a
+              specific asset folder and restricted to allowed audio/image formats:
             </p>
-            <p>
-              On the deployment side, pushing commits from our terminal to GitHub triggers an instant zero-config
-              redeploy on Vercel. Static routes like this blog live cleanly at
-              <code class="inline-code">blog/index.html</code>, automatically resolving to
-              <code class="inline-code">/blog</code> with no custom routing config required.
-            </p>
+            <div class="code-block">
+              <span class="code-label">Safe Client Configuration Pattern</span>
+              <pre style="margin: 0;"><code>const CLOUDINARY_CONFIG = {
+  cloudName: "&lt;CLOUD_NAME&gt;",
+  uploadPreset: "&lt;UNSIGNED_PRESET&gt;",
+};</code></pre>
+            </div>
           </section>
-
-          <div class="blog-cta-bar">
-            <p>Ready to explore all 29 regional dishes with the live folk soundtrack?</p>
-            <a class="blog-btn" href="../">← Return to Flavours of Pakistan</a>
-          </div>
         </div>
       </article>
     </main>
